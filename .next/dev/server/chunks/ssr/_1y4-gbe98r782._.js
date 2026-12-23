@@ -115,8 +115,8 @@ __turbopack_context__.s([
     ()=>stats
 ]);
 const portfolio = {
-    name: "Amine",
-    brand: "AMINE.DEV",
+    name: "Abdelhafidh",
+    brand: "ABDELHAFIDH.DEV",
     role: "Software Engineer · Backend Developer",
     heroEyebrow: "SOFTWARE ENGINEER  |  BACKEND DEVELOPER",
     heroHeadline: [
@@ -131,9 +131,9 @@ const portfolio = {
     ],
     heroDescription: "I'm a Software Engineer passionate about backend development, scalable systems, and Artificial Intelligence. I enjoy transforming complex problems into efficient, reliable, and intelligent solutions.",
     about: "I'm a Software Engineering student and developer interested in building reliable backend systems and exploring the possibilities of Artificial Intelligence and Machine Learning.\n\nMy focus is on designing efficient APIs, working with databases, developing scalable applications, and integrating intelligent solutions into real-world software.\n\nI enjoy learning new technologies, experimenting with ideas, and turning concepts into functional projects.",
-    email: "YOUR_EMAIL@example.com",
-    githubUrl: "https://github.com/YOUR_USERNAME",
-    linkedinUrl: "https://www.linkedin.com/in/YOUR_USERNAME",
+    email: "abdelhafidh.amrane@example.com",
+    githubUrl: "https://github.com/Abdelhafidh-87",
+    linkedinUrl: "https://www.linkedin.com/in/abdelhafidh-amrane-18163129b",
     availability: "Available for opportunities",
     contactDescription: "I'm always interested in connecting with developers, exploring new ideas, and discussing opportunities to build something meaningful."
 };
@@ -185,7 +185,7 @@ const highlights = [
 ];
 const stats = [
     {
-        value: "5",
+        value: "8",
         suffix: "+",
         label: "Featured projects"
     },
@@ -282,7 +282,7 @@ const projects = [
             "Kubernetes",
             "Jenkins"
         ],
-        githubUrl: "https://github.com/YOUR_USERNAME/automated-code-security-scanner",
+        githubUrl: "https://github.com/AymenZahed/automated-code-security-scanner",
         artwork: "security"
     },
     {
@@ -351,7 +351,7 @@ const education = [
     {
         title: "Software Engineering — Génie Logiciel",
         institution: "Université M'Hamed Bougara de Boumerdès (UMBB)",
-        dateRange: "",
+        dateRange: "2022-2027",
         description: ""
     }
 ];
