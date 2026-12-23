@@ -1,4 +1,3 @@
-
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 
@@ -6,11 +5,13 @@ const redis = Redis.fromEnv();
 
 const ratelimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(5, "10 m"),
-  prefix: "portfolio:contact",
+limiter: Ratelimit.slidingWindow(5, "10 m"),
+prefix: "portfolio:contact",
 });
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const MAX_BODY_SIZE = 8192; // 8 KB
 
 type ContactPayload = {
   name?: unknown;
@@ -18,7 +19,6 @@ type ContactPayload = {
   subject?: unknown;
   message?: unknown;
   website?: unknown;
-  formStartedAt?: unknown;
 };
 
 function text(value: unknown) {
@@ -64,12 +64,38 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   }
+  // Check the declared request body size.
+  const contentLength = request.headers.get("content-length");
 
-  // Parse and validate the request body.
+  if (contentLength) {
+    const bodySize = Number(contentLength);
+
+    if (
+      !Number.isSafeInteger(bodySize) ||
+      bodySize < 0 ||
+      bodySize > MAX_BODY_SIZE
+    ) {
+      return Response.json(
+        { error: "Request body is too large." },
+        { status: 413 },
+      );
+    }
+  }
+
+  // Read and check the actual request body size before parsing JSON.
   let payload: ContactPayload;
 
   try {
-    const body: unknown = await request.json();
+    const rawBody = await request.text();
+
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_SIZE) {
+      return Response.json(
+        { error: "Request body is too large." },
+        { status: 413 },
+      );
+    }
+
+    const body: unknown = JSON.parse(rawBody);
 
     if (
       typeof body !== "object" ||
@@ -103,13 +129,6 @@ export async function POST(request: Request) {
   const subject = text(payload.subject).replace(/[\r\n]+/g, " ");
   const message = text(payload.message);
 
-  const formStartedAt =
-    typeof payload.formStartedAt === "number"
-      ? payload.formStartedAt
-      : 0;
-
-  const elapsed = Date.now() - formStartedAt;
-
   // Validate name.
   if (name.length < 2 || name.length > 100) {
     return Response.json(
@@ -138,21 +157,6 @@ export async function POST(request: Request) {
   if (message.length < 10 || message.length > 5000) {
     return Response.json(
       { error: "Your message must be between 10 and 5,000 characters." },
-      { status: 400 },
-    );
-  }
-
-  // Basic form completion-time check.
-  if (
-    !Number.isFinite(formStartedAt) ||
-    elapsed < 1800 ||
-    elapsed > 60 * 60 * 1000
-  ) {
-    return Response.json(
-      {
-        error:
-          "Please take a moment to review your message, then try again.",
-      },
       { status: 400 },
     );
   }
