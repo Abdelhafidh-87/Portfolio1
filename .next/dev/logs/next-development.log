@@ -1,6 +1,0 @@
-{"timestamp":"00:00:01.459","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:03:21.245","source":"Server","level":"LOG","message":"  Reload env: .env.local"}
-{"timestamp":"00:10:50.254","source":"Server","level":"LOG","message":"  Reload env: .env.local"}
-{"timestamp":"00:10:52.519","source":"Server","level":"LOG","message":"  Reload env: .env.local"}
-{"timestamp":"00:20:43.028","source":"Server","level":"LOG","message":"  Reload env: .env.local"}
-{"timestamp":"00:28:03.800","source":"Server","level":"LOG","message":"  Reload env: .env.local"}
